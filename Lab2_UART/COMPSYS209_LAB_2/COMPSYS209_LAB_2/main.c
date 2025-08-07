@@ -40,7 +40,7 @@ int main(void)
     /* Replace with your application code */
     while (1) 
     {	
-		usart_transmit(3);
+		usart_transmit(345);
 		_delay_ms(500);
     }
 }
