@@ -6,6 +6,8 @@
  */ 
 
 #define F_CPU 2000000UL
+#define numberMax 300
+#define ubrr_value 12
 
 #include <avr/io.h>
 #include <util/delay.h>
@@ -24,7 +26,8 @@ int main(void)
 	uint8_t is_prime;
 	uint8_t i = 0;
 	
-	while (number <= 300) {
+	// Go through each number from 2 to 100 and add to the array if prime
+	while (number <= numberMax) {
 		is_prime = 1;
 		for (uint16_t factor = 2; factor < number; factor++) {
 			if (number % factor == 0) {
@@ -39,25 +42,23 @@ int main(void)
 		number++;
 	}
 	
-	usart_init(12);
+	usart_init(ubrr_value);
 	
-    /* Replace with your application code */
     while (1) 
     {	
+		// Transmit each prime number followed by ', '
 		for (uint8_t i = 0; i < 62; i++) {
 			usart_transmit(primeNumbers[i]);
 			usart_transmit_char(',');
 			usart_transmit_char(' ');
 			_delay_ms(500);
 		}
-		//usart_transmit(primeNumbers[61]); // Not outputting ,
-		//_delay_ms(500);
     }
 }
 
 void usart_init(uint16_t ubrr) {
-	UCSR0B |= (1 << TXEN0);
-	UBRR0 = ubrr;
+	UCSR0B |= (1 << TXEN0); // Enable the UART to transmit
+	UBRR0 = ubrr; // Set the baud rate to the calculated value (baud rate = 9600)
 }
 
 void usart_transmit(uint16_t data) {
@@ -77,7 +78,7 @@ void usart_transmit(uint16_t data) {
 	}
 }
 
-void usart_transmit_char(char data) {
+void usart_transmit_char(char data) { // Send a character to transmit
 	bool sent = 0;
 	while (!sent) {
 		if (UCSR0A & (1 << UDRE0)) {
@@ -88,6 +89,7 @@ void usart_transmit_char(char data) {
 }
 
 void extract_digits(uint16_t data, uint8_t data_array[], uint8_t i, uint8_t *index) {
+	// Extract each digit of the inputted number into an array
 	uint16_t division = data / 10;
 	uint8_t digit = data % 10;
 	if (division == 0) {
