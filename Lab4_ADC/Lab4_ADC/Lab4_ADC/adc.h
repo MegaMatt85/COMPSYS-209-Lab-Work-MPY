@@ -11,6 +11,7 @@
 
 void adc_init(void); // Initializes the ADC registers
 uint16_t adc_read(uint8_t channel); // Reads the inputted ADC channel
+uint16_t adc_convert_mv(uint16_t value); // Converts the ADC value to the analog value in mV
 
 
 
