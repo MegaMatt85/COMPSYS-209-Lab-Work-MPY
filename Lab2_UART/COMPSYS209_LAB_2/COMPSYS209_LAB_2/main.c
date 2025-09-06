@@ -2,7 +2,7 @@
  * Lab2.c
  *
  * Created: 7/31/2025 5:59:35 PM
- * Author : mattp
+ * Author : mattp from lab 2
  */ 
 
 #define F_CPU 2000000UL
