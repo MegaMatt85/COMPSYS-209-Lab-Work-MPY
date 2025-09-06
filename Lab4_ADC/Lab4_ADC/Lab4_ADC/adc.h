@@ -10,6 +10,7 @@
 #define ADC_H_
 
 void adc_init(void); // Initializes the ADC registers
+uint16_t adc_read(uint8_t channel); // Reads the inputted ADC channel
 
 
 
