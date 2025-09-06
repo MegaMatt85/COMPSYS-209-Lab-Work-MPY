@@ -10,7 +10,7 @@
 #include "common.h"
 
 const uint16_t vref_mv = 5000;
-const uint16_t res = 1024;
+const uint16_t res = 1023;
 
 void adc_init(void) {
 	ADMUX |= (1 << REFS0) | (1 << MUX1); // Sets the Vref source to AVcc and ADC channel to ADC2
