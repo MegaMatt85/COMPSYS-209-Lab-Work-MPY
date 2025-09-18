@@ -14,19 +14,21 @@
 
 volatile uint8_t count = 0;
 volatile bool started = 0;
+volatile uint8_t period =  0;
 
 ISR(INT0_vect) {
 	// Stop counting if already started counting
 	if (started) { // Calculate and transmit frequency
-		uart_transmit_f(TCNT0);
-		
+		period = TCNT0;
 		TCCR0B &= ~((1 << CS02) | (1 << CS01) | (1 << CS00)); // Set the prescaler bits to 000 to stop the timer
-		EICRA |= (1 << ISC00); // Set INT0 interrupt on rising edge of INT0
+		//EICRA |= (1 << ISC00); // Set INT0 interrupt on rising edge of INT0
+		uart_transmit_f(period);
+		period = 0;
 		TCNT0 = 0;
 		started = 0;
 	} else { // Start counting if not counting already
 		TCCR0B |= (1 << CS02); // Set the prescaler to 256 to start the timer
-		EICRA &= ~(1 << ISC00); // Set INT0 interrupt on falling edge of INT0
+		//EICRA &= ~(1 << ISC00); // Set INT0 interrupt on falling edge of INT0
 		TCNT0 = 0;
 		started = 1;
 	}
@@ -48,7 +50,8 @@ void timer0_init(void) {
 
 void external_interrupt_init(void) {
 	EIMSK |= (1 << INT0); // Enable INT0 interrupt
-	EICRA |= (1 << ISC01) | (1 << ISC00); // Set interrupt on rising edge of INT0
+	//EICRA |= (1 << ISC01) | (1 << ISC00); // Set interrupt on rising edge of INT0
+	EICRA |= (1 << ISC00);
 }
 
 uint8_t timer0_check_clear_compare(void) {
