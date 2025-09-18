@@ -41,5 +41,4 @@ uint16_t adc_convert_mv(uint16_t value) {
 	// Calculate the analog voltage in mV
 	uint16_t voltage_mv = vref_mv * ((float) value / res);
 	return voltage_mv;
-	//return (uint32_t)value * vref_mv / res;
 }

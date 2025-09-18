@@ -21,7 +21,6 @@ int main(void)
 	
 	uint8_t channel = 0; // Set to ADC0 to initially read from
 	uint16_t count;
-	uint16_t voltage_mv;
 	
 	// Arrays to store ADC values
 	uint16_t channel_0[40];
@@ -34,13 +33,12 @@ int main(void)
 		// Read ADC values into the arrays, alternating between ADC0 and ADC1
 		for (uint8_t i = 0; i < 80; i++) {
 			count = adc_read(channel);
-			voltage_mv = adc_convert_mv(count);
 			if (channel == 0) { // Read from ADC0
-				channel_0[index_0] = voltage_mv;
+				channel_0[index_0] = count;
 				index_0++;
 				channel = 1;
 			} else { // Read from ADC1
-				channel_1[index_1] = voltage_mv;
+				channel_1[index_1] = count;
 				index_1++;
 				channel = 0;
 			}
@@ -51,9 +49,9 @@ int main(void)
 		
 		// Transmit each value read from both channels
 		for (uint8_t i = 0; i < 40; i++) {
-			uart_transmit_num(channel_0[i]);
+			uart_transmit_num(adc_convert_mv(channel_0[i]));
 			uart_transmit_char(',');
-			uart_transmit_num(channel_1[i]);
+			uart_transmit_num(adc_convert_mv(channel_1[i]));
 			uart_transmit_char('\r');
 			uart_transmit_char('\n');
 			_delay_ms(100);
