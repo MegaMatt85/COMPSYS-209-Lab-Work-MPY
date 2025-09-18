@@ -5,14 +5,22 @@
  * Author : mattp
  */ 
 
-#include <avr/io.h>
+#define F_CPU 2000000UL
 
+#include <avr/io.h>
+#include "timer0.h"
+#include "led.h"
 
 int main(void)
 {
-    /* Replace with your application code */
+	DDRB |= (1 << DDB5); // Set PB5 as output for the LED
+	timer0_init();
+	
     while (1) 
     {
+		if (timer0_check_clear_compare()) {
+			led_toggle();
+		}
     }
 }
 
