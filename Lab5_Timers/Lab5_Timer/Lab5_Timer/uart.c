@@ -62,7 +62,7 @@ void extract_digits(uint16_t data, uint8_t data_array[], uint8_t i, uint8_t *ind
 }
 
 void uart_transmit_f(uint8_t count) {
-	uint16_t half_period_us = count * 128; // Period of Timer0 is 128us
+	uint16_t half_period_us = count * 32; // Period of Timer0 is 128us
 	uint16_t frequency_Hz = (500000 / half_period_us);
 	uart_transmit_num(frequency_Hz);
 	uart_transmit_char('\r');

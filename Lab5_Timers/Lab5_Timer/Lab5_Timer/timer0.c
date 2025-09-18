@@ -27,7 +27,7 @@ ISR(INT0_vect) {
 		TCNT0 = 0;
 		started = 0;
 	} else { // Start counting if not counting already
-		TCCR0B |= (1 << CS02); // Set the prescaler to 256 to start the timer
+		TCCR0B |= (1 << CS01) | (1 << CS00); // Set the prescaler to 256 to start the timer
 		//EICRA &= ~(1 << ISC00); // Set INT0 interrupt on falling edge of INT0
 		TCNT0 = 0;
 		started = 1;
