@@ -5,8 +5,7 @@
  *  Author: mattp
  */ 
 
-#define F_CPU 2000000UL
-
+#include "common.h"
 #include "uart.h"
 #include <avr/io.h>
 #include <stdio.h>
@@ -40,7 +39,7 @@ void uart_transmit_num(uint16_t data) {
 	// Send each digit, 1 at a time
 	while (index >= 0) {
 		uart_transmit_char(data_array[index] + 48);
-		if (index == 0) { // To prevent overflow
+		if (index == 0) { // Prevents overflow
 			break;
 		}
 		index--;
@@ -62,9 +61,10 @@ void extract_digits(uint16_t data, uint8_t data_array[], uint8_t i, uint8_t *ind
 }
 
 void uart_transmit_f(uint8_t count) {
-	uint16_t half_period_us = count * 32; // Period of Timer0 is 128us
-	uint16_t frequency_Hz = (500000 / half_period_us);
+	uint16_t frequency_Hz = F_CPU / (2*count*PRESCALER);
 	uart_transmit_num(frequency_Hz);
+	uart_transmit_char('H');
+	uart_transmit_char('z');
 	uart_transmit_char('\r');
 	uart_transmit_char('\n');
 }
